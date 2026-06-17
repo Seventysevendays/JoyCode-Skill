@@ -19,6 +19,7 @@ It adds upfront time but saves downstream time. Most rework is caused by incompl
 ### How do I invoke JoyCode?
 
 In JoyCode CLI:
+
 ```
 /joycode <your task description>
 ```
@@ -43,7 +44,7 @@ JoyCode is designed for implementation tasks. For pure documentation, research, 
 
 ### What AI coding agents does JoyCode support?
 
-- JoyCode CLI (primary)
+- JoyCode
 - Claude Code
 - Codex CLI
 - Gemini CLI
@@ -58,6 +59,7 @@ You can configure this location in your project settings.
 ### What is the plan-evaluator-prompt.md file?
 
 It's a template for the evaluator subagent. It defines what the evaluator checks:
+
 1. Completeness — All requirements mapped
 2. Correctness — Consistent file paths and names
 3. Feasibility — Steps can be executed
@@ -68,6 +70,7 @@ It's a template for the evaluator subagent. It defines what the evaluator checks
 ### How does JoyCode integrate with other skills?
 
 JoyCode invokes other skills when available:
+
 - `brainstorming` — Phase 2 for design exploration
 - `systematic-debugging` — Before Phase 4 for bug investigation
 - `writing-plans` — Phase 4 for plan creation

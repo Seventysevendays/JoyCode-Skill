@@ -26,15 +26,15 @@ NO CODE WITHOUT A PLAN. NO PLAN WITHOUT 3-PASS EVALUATION.
 
 JoyCode runs through 7 phases for every implementation task:
 
-| Phase | Description | Key Action |
-|-------|-------------|------------|
-| 1. Explore Context | Understand the codebase | Read files, check recent commits |
+| Phase                   | Description                | Key Action                       |
+| ----------------------- | -------------------------- | -------------------------------- |
+| 1. Explore Context      | Understand the codebase    | Read files, check recent commits |
 | 2. Clarify Requirements | Get clear on what to build | Ask questions, get user approval |
-| 3. Deep Dive | Trace affected code paths | Identify all files to modify |
-| 4. Write Plan | Create implementation plan | Save to file, no placeholders |
-| 5. Evaluate Plan | **3 consecutive passes** | Dispatch evaluator subagents |
-| 6. Execute Plan | Implement with TDD | One task at a time |
-| 7. Final Review | Independent verification | Verify all requirements met |
+| 3. Deep Dive            | Trace affected code paths  | Identify all files to modify     |
+| 4. Write Plan           | Create implementation plan | Save to file, no placeholders    |
+| 5. Evaluate Plan        | **3 consecutive passes**   | Dispatch evaluator subagents     |
+| 6. Execute Plan         | Implement with TDD         | One task at a time               |
+| 7. Final Review         | Independent verification   | Verify all requirements met      |
 
 ### Phase 5: The Evaluation Loop
 
@@ -96,6 +96,7 @@ See [docs/getting-started.md](docs/getting-started.md) for installation on Codex
 1. **Install the skill** (see Installation above)
 
 2. **Start a coding session** and invoke JoyCode:
+
    ```
    /joycode fix the login button not working on mobile
    ```
@@ -114,24 +115,30 @@ See [docs/getting-started.md](docs/getting-started.md) for installation on Codex
 **Phase 1:** Agent explores the codebase, finds login component and mobile styles.
 
 **Phase 2:** Agent asks: "Is the issue with click handlers or CSS visibility?"
+
 - User: "Click handlers work, but the button is hidden on mobile."
 
 **Phase 3:** Agent traces the CSS media queries, identifies the problematic rule.
 
 **Phase 4:** Agent writes a plan:
+
 ```markdown
 # Fix Login Button Mobile Visibility
 
 ## Symptom
+
 Login button hidden on mobile devices (width < 768px)
 
 ## Root Cause
+
 CSS rule `.login-btn { display: none }` in mobile media query
 
 ## Fix
+
 Remove the display:none rule, replace with proper mobile styling
 
 ## Test
+
 1. Test on mobile viewport (375px)
 2. Verify button is visible and clickable
 3. Run existing login tests
@@ -149,38 +156,18 @@ Remove the display:none rule, replace with proper mobile styling
 
 JoyCode is **fully functional standalone** — it works without any dependencies. However, it integrates seamlessly with skills from the [Superpowers](https://github.com/obra/superpowers) project for enhanced functionality:
 
-| Skill | Phase | What It Adds | Required? |
-|-------|-------|--------------|-----------|
-| `brainstorming` | 2 | Structured design exploration, user intent clarification, approach comparison | No — JoyCode will ask questions directly |
-| `systematic-debugging` | Before 4 | Root cause investigation, evidence gathering, hypothesis testing for bugs | No — JoyCode will still require a plan |
-| `writing-plans` | 4 | Detailed plan structure, TDD steps, file mapping, self-review checklist | No — JoyCode will guide plan creation |
-| `subagent-driven-development` | 6 | Fresh subagent per task, two-stage review, continuous execution | No — JoyCode will execute manually |
-| `verification-before-completion` | 7 | Evidence-based completion claims, test verification | No — JoyCode has its own final review |
-
-### Installation with Superpowers
-
-If you want the enhanced experience, install Superpowers first:
-
-```bash
-# For JoyCode CLI
-/plugin install superpowers@claude-plugins-official
-
-# Or from the Superpowers marketplace
-/plugin marketplace add obra/superpowers-marketplace
-/plugin install superpowers@superpowers-marketplace
-```
-
-Then install JoyCode:
-
-```bash
-./install.sh
-```
-
-JoyCode will automatically detect and use Superpowers skills when available.
+| Skill                            | Phase    | What It Adds                                                                  | Required?                                |
+| -------------------------------- | -------- | ----------------------------------------------------------------------------- | ---------------------------------------- |
+| `brainstorming`                  | 2        | Structured design exploration, user intent clarification, approach comparison | No — JoyCode will ask questions directly |
+| `systematic-debugging`           | Before 4 | Root cause investigation, evidence gathering, hypothesis testing for bugs     | No — JoyCode will still require a plan   |
+| `writing-plans`                  | 4        | Detailed plan structure, TDD steps, file mapping, self-review checklist       | No — JoyCode will guide plan creation    |
+| `subagent-driven-development`    | 6        | Fresh subagent per task, two-stage review, continuous execution               | No — JoyCode will execute manually       |
+| `verification-before-completion` | 7        | Evidence-based completion claims, test verification                           | No — JoyCode has its own final review    |
 
 ### Standalone Mode
 
 Without Superpowers, JoyCode:
+
 - ✅ Still enforces plan-first workflow
 - ✅ Still requires 3-pass evaluation
 - ✅ Still works for all task types
@@ -194,13 +181,13 @@ Without Superpowers, JoyCode:
 
 JoyCode works best with these companion skills:
 
-| Skill | Phase | Purpose |
-|-------|-------|---------|
-| `brainstorming` | 2 | Structured requirements exploration |
-| `systematic-debugging` | Before 4 | Root cause investigation for bugs |
-| `writing-plans` | 4 | Detailed plan creation |
-| `subagent-driven-development` | 6 | Task-by-task execution |
-| `verification-before-completion` | 7 | Evidence-based completion |
+| Skill                            | Phase    | Purpose                             |
+| -------------------------------- | -------- | ----------------------------------- |
+| `brainstorming`                  | 2        | Structured requirements exploration |
+| `systematic-debugging`           | Before 4 | Root cause investigation for bugs   |
+| `writing-plans`                  | 4        | Detailed plan creation              |
+| `subagent-driven-development`    | 6        | Task-by-task execution              |
+| `verification-before-completion` | 7        | Evidence-based completion           |
 
 ## Documentation
 
