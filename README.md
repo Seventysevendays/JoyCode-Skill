@@ -143,6 +143,53 @@ Remove the display:none rule, replace with proper mobile styling
 
 **Phase 7:** Agent runs final review, confirms all tests pass.
 
+## Dependencies
+
+### Optional: Superpowers Skills
+
+JoyCode is **fully functional standalone** — it works without any dependencies. However, it integrates seamlessly with skills from the [Superpowers](https://github.com/obra/superpowers) project for enhanced functionality:
+
+| Skill | Phase | What It Adds | Required? |
+|-------|-------|--------------|-----------|
+| `brainstorming` | 2 | Structured design exploration, user intent clarification, approach comparison | No — JoyCode will ask questions directly |
+| `systematic-debugging` | Before 4 | Root cause investigation, evidence gathering, hypothesis testing for bugs | No — JoyCode will still require a plan |
+| `writing-plans` | 4 | Detailed plan structure, TDD steps, file mapping, self-review checklist | No — JoyCode will guide plan creation |
+| `subagent-driven-development` | 6 | Fresh subagent per task, two-stage review, continuous execution | No — JoyCode will execute manually |
+| `verification-before-completion` | 7 | Evidence-based completion claims, test verification | No — JoyCode has its own final review |
+
+### Installation with Superpowers
+
+If you want the enhanced experience, install Superpowers first:
+
+```bash
+# For JoyCode CLI
+/plugin install superpowers@claude-plugins-official
+
+# Or from the Superpowers marketplace
+/plugin marketplace add obra/superpowers-marketplace
+/plugin install superpowers@superpowers-marketplace
+```
+
+Then install JoyCode:
+
+```bash
+./install.sh
+```
+
+JoyCode will automatically detect and use Superpowers skills when available.
+
+### Standalone Mode
+
+Without Superpowers, JoyCode:
+- ✅ Still enforces plan-first workflow
+- ✅ Still requires 3-pass evaluation
+- ✅ Still works for all task types
+- ⚠️ Uses manual questioning instead of `brainstorming`
+- ⚠️ Uses generic plan templates instead of `writing-plans`
+- ⚠️ Executes in current session instead of dispatching subagents
+
+**Bottom line:** JoyCode is designed to work great on its own, and even better with Superpowers.
+
 ## Integration with Other Skills
 
 JoyCode works best with these companion skills:
